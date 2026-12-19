@@ -32,6 +32,6 @@ whether to restart now or later. There is nothing to download by hand.
 
 ## Support
 
-Questions or problems? Contact: your-email@example.com
+Questions or problems? Contact: zakiragnar4@gmail.com
 
 © 2026 Zakarya Bouzid. All rights reserved.
