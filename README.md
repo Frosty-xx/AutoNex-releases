@@ -1,5 +1,3 @@
-# AutoNex-releases
-AutoNex is a Windows desktop app for vehicle showrooms. Manage your cars and motorcycles, sales, rentals, invoices and customers from one dashboard with a possible web interface for customers
 # AutoNex
 
 **Showroom management for car and motorcycle dealers, as a Windows desktop app.**
