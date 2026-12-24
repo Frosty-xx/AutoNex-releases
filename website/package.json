@@ -1,0 +1,35 @@
+{
+  "name": "n",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Presents AutoNex and offers the Windows installer. Next.js, in French. It lives next to the releases but does not touch them: installed copies keep updating from the GitHub releases of this repository.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "admin-token": "node scripts/new-admin-token.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "lenis": "^1.3.32",
+    "next": "^16.5.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.186.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^5"
+  }
+}

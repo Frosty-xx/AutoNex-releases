@@ -1,0 +1,53 @@
+.gate {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(rgb(18 19 22 / 75%), rgb(18 19 22 / 75%)), url("/brand/AutoNex_Pattern_Chevron_Dark.svg") center / 1600px;
+}
+.panel {
+  width: min(100%, 400px);
+  padding: 40px;
+  border-radius: 24px;
+  background: var(--white);
+}
+.panel h1 { margin: 20px 0 24px; font-size: 1.75rem; }
+.note { color: var(--steel); line-height: 1.6; }
+.note code { color: var(--asphalt); font-weight: 600; }
+.form { display: grid; gap: 10px; }
+.form label { font-weight: 600; font-size: 0.9375rem; }
+.form input {
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--silver);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--white);
+  color: var(--asphalt);
+}
+.form input[aria-invalid="true"] { border-color: var(--red); }
+.form button { margin-top: 8px; }
+.error { color: var(--crimson); font-size: 0.9375rem; line-height: 1.5; }
+.admin { min-height: 100svh; background: var(--mist); }
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--gutter);
+  background: var(--white);
+  border-bottom: 1px solid var(--fog);
+}
+.quiet {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--steel);
+  cursor: pointer;
+}
+.quiet:hover { color: var(--asphalt); }
+.content { padding: 64px var(--gutter); max-width: 48rem; }
+.content h1 { font-size: 2.25rem; margin-bottom: 16px; }
+.content p { color: var(--steel); line-height: 1.6; }

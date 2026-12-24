@@ -1,0 +1,72 @@
+/* AutoNex brand tokens, from the brand identity (December 2026). In a layout: white and Mist 60 %, Asphalt 25 %, red 15 %. */
+:root {
+  --red: #e11d2a;
+  --crimson: #a8101d;
+  --signal: #ff4a55;
+  --asphalt: #121316;
+  --graphite: #2b2d33;
+  --steel: #6b7079;
+  --silver: #c9ccd3;
+  --fog: #e7e9ed;
+  --mist: #f5f6f8;
+  --white: #ffffff;
+  --blush: #fdecee;
+
+  --font-display: var(--font-sora), system-ui, sans-serif;
+  --font-text: var(--font-inter), system-ui, sans-serif;
+  --h2: clamp(2.125rem, 4vw, 3.75rem);
+  --gutter: clamp(20px, 6vw, 104px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--asphalt); }
+body { margin: 0; background: var(--mist); color: var(--asphalt); font-family: var(--font-text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+h1, h2 { font-weight: 700; }
+h3 { font-weight: 600; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font: 600 1rem/1.2 var(--font-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.button:disabled { opacity: 0.6; cursor: wait; }
+.button--large { min-height: 64px; padding: 0 32px; font-size: 1.125rem; }
+.button--red { background: var(--red); color: var(--white); }
+.button--red:hover { background: var(--crimson); }
+.button--dark { background: var(--asphalt); color: var(--white); }
+.button--dark:hover { background: var(--graphite); }
+.button--line { border-color: rgb(255 255 255 / 50%); color: var(--white); }
+.button--line:hover { border-color: var(--white); background: rgb(255 255 255 / 10%); }
+
+.round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--asphalt);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.round:hover { background: var(--red); }
+.round:disabled { background: var(--fog); color: var(--steel); cursor: default; }
+.round--onRed { background: var(--white); color: var(--red); }
+.round--onRed:hover { background: var(--asphalt); color: var(--white); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

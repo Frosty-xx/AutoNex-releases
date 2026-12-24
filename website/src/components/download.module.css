@@ -1,0 +1,22 @@
+.section { position: relative; padding: clamp(88px, 11vw, 160px) var(--gutter); background: var(--asphalt); color: var(--white); overflow: hidden; }
+.symbol { position: absolute; top: 9%; right: -3vw; width: min(42vw, 740px); }
+.copy { position: relative; max-width: 35rem; }
+.copy h2 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1.05; }
+.details { margin: 20px 0 32px; color: var(--silver); font-size: 1.125rem; line-height: 1.6; }
+.steps { counter-reset: step; display: grid; gap: 26px; margin: 56px 0 0; padding: 0; list-style: none; }
+.steps li { counter-increment: step; position: relative; padding-left: 52px; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  color: var(--signal);
+  font: 700 1.75rem/1.2 var(--font-display);
+}
+.steps h3 { font-size: 1.1875rem; }
+.steps p { margin-top: 6px; color: var(--silver); line-height: 1.6; }
+
+@media (max-width: 1023px) {
+  .section { padding-top: calc(52vw + 64px); }
+  .symbol { top: 0; right: 50%; width: 48vw; transform: translateX(50%); }
+}
