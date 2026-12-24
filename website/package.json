@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "description": "Presents AutoNex and offers the Windows installer. Next.js, in French. It lives next to the releases but does not touch them: installed copies keep updating from the GitHub releases of this repository.",
-  "type": "commonjs",
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
