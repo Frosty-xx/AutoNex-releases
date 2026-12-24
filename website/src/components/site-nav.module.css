@@ -1,0 +1,29 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--gutter);
+  color: var(--white);
+  /* Not fully opaque: Chromium can otherwise cut the bottom of the 3D scenes that slide under the bar. */
+  background: rgb(18 19 22 / 96%);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.nav[data-nav="light"] { background: rgb(255 255 255 / 96%); color: var(--asphalt); }
+.nav[data-nav="red"] { background: rgb(225 29 42 / 96%); }
+.nav.top[data-nav] { background: transparent; padding-top: 22px; }
+.logo { display: block; line-height: 0; }
+.nav nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); }
+.nav nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 500; text-decoration: none; }
+.nav nav a:not(.download):hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nav nav .download { padding: 0 18px; border-radius: 10px; background: var(--red); color: var(--white); font-weight: 600; }
+.nav nav .download:hover { background: var(--crimson); }
+.nav[data-nav="red"] nav .download { background: var(--white); color: var(--red); }
+/* In the hero the red symbol can pass behind the button. */
+.nav[data-nav="dark"] nav .download { background: var(--white); color: var(--asphalt); }
+.nav[data-nav="dark"] nav .download:hover { background: var(--silver); }
+
+@media (max-width: 760px) { .nav nav a:not(.download) { display: none; } }

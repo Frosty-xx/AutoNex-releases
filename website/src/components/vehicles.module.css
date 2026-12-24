@@ -1,0 +1,28 @@
+.section {
+  position: relative;
+  padding: clamp(72px, 9vw, 120px) 0 clamp(56px, 7vw, 96px);
+  background: var(--red) url("/brand/AutoNex_Pattern_Chevron_Red.svg") center top / 1600px;
+  color: var(--white);
+  overflow: hidden;
+}
+/* The guidelines keep the pattern away from text: plain red behind the title and the card. */
+.section::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--red) 26%, transparent 46%, transparent 58%, var(--red) 74%); }
+.head { position: relative; padding: 0 var(--gutter); }
+.head h2 { max-width: 17em; font-size: var(--h2); line-height: 1.08; }
+.stage { position: relative; height: clamp(300px, 46vw, 600px); touch-action: pan-y; cursor: grab; user-select: none; }
+.stage:active { cursor: grabbing; }
+.stage:focus-visible { outline-color: var(--white); outline-offset: -6px; }
+.poster { object-fit: contain; }
+.bar { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 32px); padding: 0 var(--gutter); }
+.card { width: min(100%, 26rem); padding: 22px 26px 24px; border-radius: 16px; background: var(--white); color: var(--asphalt); }
+.title { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.title h3 { font-size: 1.375rem; }
+.title span { padding: 5px 10px; border-radius: 6px; background: var(--blush); color: var(--crimson); font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.price { margin-top: 6px; font: 700 1.125rem/1.4 var(--font-display); font-variant-numeric: tabular-nums; }
+.card ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--fog); list-style: none; color: var(--steel); font-size: 0.9375rem; }
+
+@media (max-width: 600px) {
+  .bar { display: grid; grid-template-columns: 1fr 1fr; }
+  .card { grid-column: 1 / -1; grid-row: 1; min-height: 168px; width: 100%; }
+  .bar button:first-child { justify-self: end; }
+}

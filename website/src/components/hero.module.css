@@ -1,0 +1,40 @@
+.hero { position: relative; height: 260vh; background: var(--asphalt); color: var(--white); }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+.scene { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease-out; }
+.sceneReady { opacity: 1; }
+.poster { object-fit: cover; object-position: 78% center; }
+.veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgb(18 19 22 / 88%) 8%, rgb(18 19 22 / 45%) 38%, transparent 58%);
+}
+.copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 88px var(--gutter) 40px;
+  pointer-events: none;
+}
+.copy > * { max-width: 38rem; }
+.copy h1 { max-width: 11.5em; font-size: clamp(2.5rem, 4.9vw, 4.75rem); line-height: 1.04; }
+.copy p { max-width: 31rem; margin-top: 24px; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.6; color: var(--silver); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.actions > * { pointer-events: auto; }
+.daylight { position: absolute; inset: 0; opacity: 0; background: var(--mist); pointer-events: none; }
+
+@media (max-width: 1023px) {
+  .copy { justify-content: flex-start; padding-top: 112px; }
+  .veil { background: linear-gradient(180deg, rgb(18 19 22 / 92%) 30%, rgb(18 19 22 / 30%) 56%, transparent 70%); }
+}
+@media (max-width: 480px) {
+  .copy h1 { font-size: 2.25rem; }
+  .copy p { margin-top: 16px; font-size: 1rem; }
+  .actions { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: auto; }
+  .stage { position: relative; }
+}

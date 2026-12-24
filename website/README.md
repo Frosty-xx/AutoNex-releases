@@ -1,0 +1,38 @@
+# AutoNex website
+
+Presents AutoNex and offers the Windows installer. Next.js, in French. It lives next to the releases but does not touch
+them: installed copies keep updating from the GitHub releases of this repository.
+
+## Run it
+
+```bash
+npm install
+npm run admin-token   # once: creates the key of /admin in .env.local and shows it
+npm run dev           # http://localhost:3000
+```
+
+## Put it online (Vercel)
+
+1. Import this repository and set **Root Directory** to `website`.
+2. Add the environment variable `ADMIN_TOKEN` (32 characters or more). Use another value than on your PC.
+
+A new token signs everyone out. This repository is public: never commit the token.
+
+## Where things are
+
+- `src/lib/site.ts`: name, contact address and releases address. Fill in `contactEmail` to show the contact links.
+- `src/lib/release.ts`: reads the version, size and date from the newest release, at most every 10 minutes.
+  Publishing a release is enough to update the site. `/telecharger` always leads to the newest installer.
+- `src/components/`: one file per section. The three 3D scenes are `hero-scene`, `showroom-scene` and `vehicles-scene`.
+  Without WebGL, or in data-saver mode, `public/posters/` replaces them.
+- `src/app/admin/`: the private page. Call `hasSession()` first in every new admin page **and** action.
+- `src/app/globals.css`: the brand colours and type.
+- `public/screens/`: real screens of the app, with invented customers and vehicles.
+
+## Credits
+
+- `public/models/showroom-car.glb`: "Mercedes-Benz Maybach 2022" by [Mpgs Studios](https://sketchfab.com/mpgs.studio),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), compressed and repainted. The licence requires the credit in the footer.
+- `public/models/scale-vehicles.glb`: from [munim-maps-vehicles](https://github.com/munimtechnologies/munim-maps) 0.5.0,
+  Apache 2.0 (`scale-vehicles.LICENSE.txt`). Nine models, simplified, merged into one file, with new materials.
+- Fonts: Sora and Inter, SIL Open Font License (`src/fonts/`).
