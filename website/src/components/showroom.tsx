@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useRef } from "react";
 import { use3d, useOnScreen } from "@/lib/browser";
+import { useLanguage, useT } from "./language-provider";
 import SceneBoundary from "./scene-boundary";
 import styles from "./showroom.module.css";
 
@@ -24,7 +25,7 @@ const STEPS = [
   },
   {
     title: "Chaque échéance est suivie",
-    text: "Pour une vente à crédit, AutoNex établit l’échéancier, enregistre les paiements reçus et signale les retards.",
+    text: "Pour une vente à crédit, Autevo établit l’échéancier, enregistre les paiements reçus et signale les retards.",
   },
   {
     title: "Clients et factures, toujours classés",
@@ -35,6 +36,8 @@ const STEPS = [
 const poster = <Image src="/posters/showroom.webp" alt="" fill sizes="100vw" className={styles.poster} />;
 
 export default function Showroom() {
+  const t = useT();
+  const { mirrored } = useLanguage();
   const section = useRef<HTMLElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const show3d = use3d();
@@ -50,16 +53,16 @@ export default function Showroom() {
   return (
     <section ref={section} id="showroom" aria-labelledby="showroom-title" className={styles.showroom} data-tone="light">
       <div className={styles.stage}>
-        {show3d ? (near ? <SceneBoundary fallback={poster}><ShowroomScene active={visible} readStep={readStep} /></SceneBoundary> : null) : poster}
+        {show3d ? (near ? <SceneBoundary fallback={poster}><ShowroomScene active={visible} readStep={readStep} mirrored={mirrored} /></SceneBoundary> : null) : poster}
       </div>
       <div className={styles.copy}>
-        <h2 id="showroom-title" className="sr-only">Une journée au showroom avec AutoNex</h2>
+        <h2 id="showroom-title" className="sr-only">{t("Une journée au showroom avec Autevo")}</h2>
         <ol ref={list}>
           {STEPS.map((step) => (
             <li key={step.title}>
               <div className={styles.step}>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
+                <h3>{t(step.title)}</h3>
+                <p>{t(step.text)}</p>
               </div>
             </li>
           ))}

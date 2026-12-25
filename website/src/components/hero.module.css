@@ -1,4 +1,4 @@
-.hero { position: relative; height: 260vh; background: var(--asphalt); color: var(--white); }
+.hero { position: relative; height: 260vh; background: var(--black); color: var(--white); }
 .stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
 .scene { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease-out; }
 .sceneReady { opacity: 1; }
@@ -7,8 +7,9 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(100deg, rgb(18 19 22 / 88%) 8%, rgb(18 19 22 / 45%) 38%, transparent 58%);
+  background: linear-gradient(rgb(0 0 0 / 80%), transparent 130px), linear-gradient(100deg, rgb(0 0 0 / 88%) 8%, rgb(0 0 0 / 45%) 38%, transparent 58%);
 }
+[dir="rtl"] .veil, [dir="rtl"] .poster { transform: scaleX(-1); }
 .copy {
   position: absolute;
   inset: 0;
@@ -23,11 +24,13 @@
 .copy p { max-width: 31rem; margin-top: 24px; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.6; color: var(--silver); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .actions > * { pointer-events: auto; }
-.daylight { position: absolute; inset: 0; opacity: 0; background: var(--mist); pointer-events: none; }
+.daylight { position: absolute; inset: 0; opacity: 0; background: var(--chalk); pointer-events: none; }
 
 @media (max-width: 1023px) {
+  /* The still picture stays below the text. next/image sets its size inline. */
+  .poster { inset: 44% 0 0 !important; height: 56% !important; }
   .copy { justify-content: flex-start; padding-top: 112px; }
-  .veil { background: linear-gradient(180deg, rgb(18 19 22 / 92%) 30%, rgb(18 19 22 / 30%) 56%, transparent 70%); }
+  .veil { background: linear-gradient(180deg, rgb(0 0 0 / 92%) 30%, rgb(0 0 0 / 30%) 56%, transparent 70%); }
 }
 @media (max-width: 480px) {
   .copy h1 { font-size: 2.25rem; }

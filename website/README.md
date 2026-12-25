@@ -1,7 +1,8 @@
-# AutoNex website
+# Autevo website
 
-Presents AutoNex and offers the Windows installer. Next.js, in French. It lives next to the releases but does not touch
-them: installed copies keep updating from the GitHub releases of this repository.
+Presents Autevo (called AutoNex until December 2026) and offers the Windows installer. Next.js, in French, English and
+Arabic. It lives next to the releases but does not touch them: installed copies keep updating from the GitHub releases of
+this repository.
 
 ## Run it
 
@@ -20,14 +21,19 @@ A new token signs everyone out. This repository is public: never commit the toke
 
 ## Where things are
 
-- `src/lib/site.ts`: name, contact address and releases address. Fill in `contactEmail` to show the contact links.
+- `src/lib/site.ts`: name, contact address and releases address.
 - `src/lib/release.ts`: reads the version, size and date from the newest release, at most every 10 minutes.
   Publishing a release is enough to update the site. `/telecharger` always leads to the newest installer.
-- `src/components/`: one file per section. The three 3D scenes are `hero-scene`, `showroom-scene` and `vehicles-scene`.
+- `src/components/`: one file per section. The 3D scenes are `hero-scene`, `showroom-scene`, `vehicles-scene`
+  and `tracking-scene`. Their labels are in `scene-labels`: do not use the `Html` component of drei, which breaks when a scene closes.
   Without WebGL, or in data-saver mode, `public/posters/` replaces them.
 - `src/app/admin/`: the private page. Call `hasSession()` first in every new admin page **and** action.
 - `src/app/globals.css`: the brand colours and type.
-- `public/screens/`: real screens of the app, with invented customers and vehicles.
+- `src/i18n/`: the French text in the code is the key, `t("Télécharger")`, and `en.json` and `ar.json` hold the translations.
+  After a change, run `npm run check-texts`: it lists what is missing. Arabic goes from right to left, scenes included.
+- `public/screens/<language>/`: real screens of the app, with invented customers and vehicles. 1800 x 1125 pixels.
+- `public/sites/<language>/`: the six home pages of the showroom websites. 1600 x 1000 pixels, and 585 x 1266 for the phones.
+  To renew a picture, replace the file under the same name.
 
 ## Credits
 
@@ -35,4 +41,4 @@ A new token signs everyone out. This repository is public: never commit the toke
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), compressed and repainted. The licence requires the credit in the footer.
 - `public/models/scale-vehicles.glb`: from [munim-maps-vehicles](https://github.com/munimtechnologies/munim-maps) 0.5.0,
   Apache 2.0 (`scale-vehicles.LICENSE.txt`). Nine models, simplified, merged into one file, with new materials.
-- Fonts: Sora and Inter, SIL Open Font License (`src/fonts/`).
+- Fonts: Sora, Inter and Alexandria (Arabic letters only), SIL Open Font License (`src/fonts/`).

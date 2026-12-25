@@ -1,32 +1,37 @@
-/* AutoNex brand tokens, from the brand identity (December 2026). In a layout: white and Mist 60 %, Asphalt 25 %, red 15 %. */
+/* Autevo brand tokens, from the brand identity v4 (December 2026). Black and white only: colour comes from the showrooms' own pictures. */
 :root {
-  --red: #e11d2a;
-  --crimson: #a8101d;
-  --signal: #ff4a55;
-  --asphalt: #121316;
-  --graphite: #2b2d33;
-  --steel: #6b7079;
-  --silver: #c9ccd3;
-  --fog: #e7e9ed;
-  --mist: #f5f6f8;
+  --black: #000000;
+  --carbon: #1a1a1a;
+  --graphite: #2e2e2e;
+  --steel: #6b6b6b;
+  --silver: #b8b8b8;
+  --fog: #e6e6e6;
+  --chalk: #f2f2f2;
   --white: #ffffff;
-  --blush: #fdecee;
+  --signature: linear-gradient(135deg, var(--carbon), var(--black));
 
   --font-display: var(--font-sora), system-ui, sans-serif;
   --font-text: var(--font-inter), system-ui, sans-serif;
   --h2: clamp(2.125rem, 4vw, 3.75rem);
   --gutter: clamp(20px, 6vw, 104px);
 }
+/* Before Sora and Inter, whose fallback fonts also have Arabic letters. */
+:lang(ar) {
+  --font-display: var(--font-alexandria), var(--font-sora), system-ui, sans-serif;
+  --font-text: var(--font-alexandria), var(--font-inter), system-ui, sans-serif;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--asphalt); }
-body { margin: 0; background: var(--mist); color: var(--asphalt); font-family: var(--font-text); -webkit-font-smoothing: antialiased; }
+html { -webkit-text-size-adjust: 100%; background: var(--black); }
+body { margin: 0; background: var(--chalk); color: var(--carbon); font-family: var(--font-text); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, ul { margin: 0; }
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+/* Arabic letters are joined, and need taller lines. */
+:is(h1, h2, h3):lang(ar) { letter-spacing: 0; line-height: 1.35 !important; }
 h1, h2 { font-weight: 700; }
 h3 { font-weight: 600; }
 p { text-wrap: pretty; }
-:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--steel); outline-offset: 3px; }
 
 .button {
   display: inline-flex;
@@ -44,10 +49,10 @@ p { text-wrap: pretty; }
 }
 .button:disabled { opacity: 0.6; cursor: wait; }
 .button--large { min-height: 64px; padding: 0 32px; font-size: 1.125rem; }
-.button--red { background: var(--red); color: var(--white); }
-.button--red:hover { background: var(--crimson); }
-.button--dark { background: var(--asphalt); color: var(--white); }
-.button--dark:hover { background: var(--graphite); }
+.button--light { background: var(--chalk); color: var(--carbon); }
+.button--light:hover { background: var(--white); }
+.button--dark { background: var(--carbon); color: var(--chalk); }
+.button--dark:hover { background: var(--black); }
 .button--line { border-color: rgb(255 255 255 / 50%); color: var(--white); }
 .button--line:hover { border-color: var(--white); background: rgb(255 255 255 / 10%); }
 
@@ -59,14 +64,16 @@ p { text-wrap: pretty; }
   height: 52px;
   border: 0;
   border-radius: 50%;
-  background: var(--asphalt);
-  color: var(--white);
+  background: var(--carbon);
+  color: var(--chalk);
   cursor: pointer;
   transition: background-color 0.2s;
 }
-.round:hover { background: var(--red); }
+.round:hover { background: var(--black); }
 .round:disabled { background: var(--fog); color: var(--steel); cursor: default; }
-.round--onRed { background: var(--white); color: var(--red); }
-.round--onRed:hover { background: var(--asphalt); color: var(--white); }
+.round--light { background: var(--chalk); color: var(--carbon); }
+.round--light:hover { background: var(--white); }
+.round--light:disabled { background: var(--graphite); color: var(--silver); }
+[dir="rtl"] .round svg { transform: scaleX(-1); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

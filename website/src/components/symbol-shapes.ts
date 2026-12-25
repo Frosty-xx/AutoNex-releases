@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-/** The five bars of the AutoNex symbol, copied from AutoNex_Symbol_Red.svg (416 x 416), top to bottom. */
+/** The five bars of the Autevo symbol, copied from Autevo_Symbol_OnLight.svg (416 x 416), top to bottom. */
 const BARS: [number, number][][][] = [
   [[[166, 0], [250, 0], [296.29, 116], [119.71, 116]]],
   [[[113.33, 132], [302.67, 132], [325.02, 188], [217.02, 188], [208, 165.4], [198.98, 188], [90.98, 188]]],

@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
  * Sign-in for the /admin page: one secret token, kept in the ADMIN_TOKEN environment variable.
  * The cookie holds an expiry date signed with the token, never the token. Changing the token signs everyone out.
  */
-const COOKIE = "autonex-admin";
+const COOKIE = "autevo-admin";
 const LIFETIME_S = 12 * 60 * 60;
 const MIN_LENGTH = 32;
 

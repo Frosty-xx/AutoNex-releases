@@ -1,22 +1,30 @@
-.section { position: relative; padding: clamp(88px, 11vw, 160px) var(--gutter); background: var(--asphalt); color: var(--white); overflow: hidden; }
-.symbol { position: absolute; top: 9%; right: -3vw; width: min(42vw, 740px); }
+.section { position: relative; padding: clamp(88px, 11vw, 160px) var(--gutter); background: var(--chalk) url("/brand/Autevo_Pattern_Chevron_Light.svg") right center / 1600px; overflow: hidden; }
+/* Plain chalk behind the text: the guidelines keep the pattern away from it. */
+.section::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--chalk) 50%, transparent 72%); }
+[dir="rtl"] .section::before { transform: scaleX(-1); }
+.symbol { position: absolute; top: 9%; inset-inline-end: -3vw; width: min(42vw, 740px); }
 .copy { position: relative; max-width: 35rem; }
 .copy h2 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1.05; }
-.details { margin: 20px 0 32px; color: var(--silver); font-size: 1.125rem; line-height: 1.6; }
+.details { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 20px 0 32px; padding: 0; list-style: none; color: var(--graphite); font-size: 1.125rem; line-height: 1.6; }
+.note { margin-top: 16px; color: var(--steel); line-height: 1.6; }
 .steps { counter-reset: step; display: grid; gap: 26px; margin: 56px 0 0; padding: 0; list-style: none; }
-.steps li { counter-increment: step; position: relative; padding-left: 52px; }
+.steps li { counter-increment: step; position: relative; padding-inline-start: 52px; }
 .steps li::before {
   content: counter(step);
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: -2px;
-  color: var(--signal);
+  color: var(--carbon);
   font: 700 1.75rem/1.2 var(--font-display);
 }
 .steps h3 { font-size: 1.1875rem; }
-.steps p { margin-top: 6px; color: var(--silver); line-height: 1.6; }
+.steps p { margin-top: 6px; color: var(--graphite); line-height: 1.6; }
 
 @media (max-width: 1023px) {
   .section { padding-top: calc(52vw + 64px); }
-  .symbol { top: 0; right: 50%; width: 48vw; transform: translateX(50%); }
+  .section::before { background: linear-gradient(transparent 8%, var(--chalk) 24%); }
+  /* Plain chalk behind the text: the guidelines keep the pattern away from it. */
+.section::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--chalk) 50%, transparent 72%); }
+[dir="rtl"] .section::before { transform: scaleX(-1); }
+.symbol { top: 0; inset-inline-end: 26vw; width: 48vw; }
 }

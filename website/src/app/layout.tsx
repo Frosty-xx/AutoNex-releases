@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { LanguageProvider } from "@/components/language-provider";
+import { languageInfo, openGraphLocale } from "@/lib/i18n";
+import { getLanguage, getT } from "@/lib/language";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -20,22 +23,37 @@ const inter = localFont({
   ],
 });
 
+/** Arabic letters only: Sora and Inter have none, and keep the Latin letters and the digits. */
+const alexandria = localFont({
+  variable: "--font-alexandria",
+  src: "../fonts/Alexandria-Arabic.woff2",
+  weight: "400 700",
+  preload: false,
+  adjustFontFallback: false,
+});
+
 // Vercel gives the production address. Elsewhere, links in previews point at this computer.
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
-  title: { default: SITE.title, template: `%s | ${SITE.name}` },
-  description: SITE.description,
-  openGraph: { type: "website", locale: "fr_DZ", siteName: SITE.name, title: SITE.title, description: SITE.description },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  const title = `${SITE.name}, ${t("le logiciel de gestion de showroom auto et moto")}`;
+  const description = t("Stock, ventes, locations, échéances et factures dans une seule application Windows, qui fonctionne même sans Internet.");
+  return {
+    metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+    title: { default: title, template: `%s | ${SITE.name}` },
+    description,
+    openGraph: { type: "website", locale: openGraphLocale((await getLanguage()).language), siteName: SITE.name, title, description },
+  };
+}
 
-export const viewport: Viewport = { themeColor: "#121316" };
+export const viewport: Viewport = { themeColor: "#000000" };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const { language, texts } = await getLanguage();
   return (
-    <html lang="fr" className={`${sora.variable} ${inter.variable}`}>
-      <body>{children}</body>
+    <html lang={language} dir={languageInfo(language).dir} className={`${sora.variable} ${inter.variable} ${alexandria.variable}`}>
+      <body><LanguageProvider language={language} texts={texts}>{children}</LanguageProvider></body>
     </html>
   );
 }
