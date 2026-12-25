@@ -22,14 +22,14 @@
   border-radius: 14px;
   overflow: hidden;
   background: var(--fog);
-  box-shadow: 0 30px 70px -20px rgb(18 19 22 / 38%), 0 0 0 1px rgb(18 19 22 / 8%);
+  box-shadow: 0 30px 70px -20px rgb(0 0 0 / 38%), 0 0 0 1px rgb(0 0 0 / 8%);
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .slide img { display: block; width: 100%; height: auto; }
-.shade { position: absolute; inset: 0; background: var(--asphalt); transition: opacity 0.7s; pointer-events: none; }
+.shade { position: absolute; inset: 0; background: var(--carbon); transition: opacity 0.7s; pointer-events: none; }
 .dragging { cursor: grabbing; }
 .dragging .slide, .dragging .shade { transition: none; }
-.foot { display: grid; justify-items: center; gap: 20px; margin-top: 28px; padding: 0 var(--gutter); text-align: center; }
+.foot { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 20px; margin-top: 28px; padding: 0 var(--gutter); text-align: center; }
 .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .names button {
   min-height: 44px;
@@ -41,14 +41,14 @@
   font: 600 0.9375rem/1 var(--font-text);
   cursor: pointer;
 }
-.names button:hover { color: var(--asphalt); }
-.names button[aria-pressed="true"] { background: var(--asphalt); color: var(--white); }
+.names button:hover { color: var(--carbon); }
+.names button[aria-pressed="true"] { background: var(--carbon); color: var(--white); }
 .foot p { min-height: 3.2em; max-width: 34rem; color: var(--graphite); font-size: 1.125rem; line-height: 1.6; }
 
 @media (max-width: 700px) {
   .arrows { display: none; }
   .stage { --slide: 86vw; }
-  .names { flex-wrap: nowrap; justify-content: flex-start; width: 100vw; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .names { flex-wrap: nowrap; justify-content: flex-start; width: calc(100% + 2 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
   .names button { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .slide, .shade { transition: none; } }

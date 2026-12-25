@@ -1,22 +1,23 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Html, Lightformer, PerformanceMonitor, RoundedBox } from "@react-three/drei";
+import { Environment, Lightformer, PerformanceMonitor, RoundedBox } from "@react-three/drei";
 import { smooth } from "@/lib/scroll";
 import ScaleVehicle, { CLAY, type VehicleName } from "./scale-vehicle";
+import { LabelAnchor, SceneLabels, type Labels } from "./scene-labels";
 import { symbolRows } from "./symbol-shapes";
-import styles from "./showroom.module.css";
+import { useT } from "./language-provider";
 
 /**
- * The showroom as an architect's scale model: everything is white, and red marks what the current step talks about.
+ * The showroom as an architect's scale model: everything is white, and black marks what the current step talks about.
  * `step` is a decimal: 0 is the first text, 1 the second, and the camera moves between them.
  */
-const MIST = "#F5F6F8";
-const FOG = "#E7E9ED";
-const SILVER = "#C9CCD3";
-const RED = new THREE.Color("#E11D2A");
+const CHALK = "#F2F2F2";
+const FOG = "#E0E0E0";
+const SILVER = "#B8B8B8";
+const BLACK = new THREE.Color("#1A1A1A");
 const WHITE = new THREE.Color(CLAY);
 
 /** 1 at the middle of a step, 0 one step away. */
@@ -36,7 +37,7 @@ const VIEWS: View[] = [
 ];
 const FOV = 24;
 
-function CameraPath({ step }: { step: Step }) {
+function CameraPath({ step, mirrored }: { step: Step; mirrored: boolean }) {
   const { width, height } = useThree((state) => state.size);
   const target = useRef(new THREE.Vector3());
 
@@ -57,23 +58,26 @@ function CameraPath({ step }: { step: Step }) {
     target.current.set(mix(a.target[0], b.target[0]), mix(a.target[1], b.target[1]), mix(a.target[2], b.target[2]));
     camera.position.set(Math.sin(angle) * Math.cos(lift), Math.sin(lift), Math.cos(angle) * Math.cos(lift)).multiplyScalar(distance).add(target.current);
     camera.lookAt(target.current);
-    camera.setViewOffset(width, height, wide ? -width * 0.21 : 0, wide ? 0 : height * 0.2, width, height);
+    camera.setViewOffset(width, height, wide ? width * (mirrored ? 0.21 : -0.21) : 0, wide ? 0 : height * 0.2, width, height);
   });
   return null;
 }
 
 /* ---------- Pieces ---------- */
 
-function Tag({ position, children, step, at, red = false }: { position: [number, number, number]; children: ReactNode; step: Step; at: number; red?: boolean }) {
-  const element = useRef<HTMLDivElement>(null);
-  useFrame(() => {
-    if (element.current) element.current.style.opacity = String(focus(step.current, at));
-  });
-  return (
-    <Html position={position} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-      <div ref={element} className={`${styles.tag} ${red ? styles.tagRed : ""}`} style={{ opacity: 0 }}>{children}</div>
-    </Html>
-  );
+/** What the labels say, and the step each one belongs to. */
+const TAGS = {
+  available: { text: "Disponible", at: 0 },
+  toRent: { text: "À louer", at: 0 },
+  toSell: { text: "À vendre", at: 0 },
+  sold: { text: "Vendu, facture créée", at: 1, strong: true },
+  returned: { text: "De retour", at: 2, strong: true },
+  reserved: { text: "Réservé", at: 2 },
+  paid: { text: "7 échéances payées sur 12", at: 3, strong: true },
+};
+
+function Tag({ id, position, step, labels }: { id: keyof typeof TAGS; position: [number, number, number]; step: Step; labels: Labels }) {
+  return <LabelAnchor id={id} labels={labels} position={position} shown={() => focus(step.current, TAGS[id].at)} />;
 }
 
 function usePaint() {
@@ -85,13 +89,13 @@ function Parked({ name, x, z, turn = 0, step, at, delay = 0 }: { name: VehicleNa
   useFrame(() => {
     if (at === undefined) return;
     const amount = smooth(focus(step.current, at), delay, delay + 0.4);
-    paint.color.lerpColors(WHITE, RED, amount);
+    paint.color.lerpColors(WHITE, BLACK, amount);
   });
   return <group position={[x, 0, z]} rotation-y={turn}><ScaleVehicle name={name} paint={paint} /></group>;
 }
 
 /** The sold car: leaves its place, turns onto the road and drives away as the page scrolls. */
-function SoldCar({ step }: { step: Step }) {
+function SoldCar({ step, labels }: { step: Step; labels: Labels }) {
   const paint = usePaint();
   const group = useRef<THREE.Group>(null);
   const road = useMemo(() => new THREE.CatmullRomCurve3([
@@ -103,7 +107,7 @@ function SoldCar({ step }: { step: Step }) {
     const car = group.current;
     if (!car) return;
     const s = step.current;
-    paint.color.lerpColors(WHITE, RED, smooth(s, 0.35, 0.6));
+    paint.color.lerpColors(WHITE, BLACK, smooth(s, 0.35, 0.6));
     const metres = 0.1 + 10 * smooth(s, 0.45, 1.15) + 48 * smooth(s, 1.1, 1.9);
     const length = road.getLength();
     road.getPointAt(Math.min(0.98, metres / length), car.position);
@@ -115,39 +119,39 @@ function SoldCar({ step }: { step: Step }) {
   return (
     <group ref={group}>
       <ScaleVehicle name="car-suv" paint={paint} />
-      <Tag position={[0, 2.9, 0]} step={step} at={1} red>Vendu, facture créée</Tag>
+      <Tag id="sold" position={[0, 2.9, 0]} step={step} labels={labels} />
     </group>
   );
 }
 
 /** Rental: the van comes back from the road and parks while its step is on screen. */
-function ReturningVan({ step }: { step: Step }) {
+function ReturningVan({ step, labels }: { step: Step; labels: Labels }) {
   const paint = usePaint();
   const group = useRef<THREE.Group>(null);
   useFrame(() => {
     if (!group.current) return;
     const back = smooth(step.current, 1.45, 2.05);
     group.current.position.set(12.2, 0, THREE.MathUtils.lerp(26, 0.2, back));
-    paint.color.lerpColors(WHITE, RED, focus(step.current, 2));
+    paint.color.lerpColors(WHITE, BLACK, focus(step.current, 2));
   });
   return (
     <group ref={group} rotation-y={Math.PI}>
       <ScaleVehicle name="van-delivery" paint={paint} />
-      <Tag position={[0, 3.6, 0]} step={step} at={2} red>De retour</Tag>
+      <Tag id="returned" position={[0, 3.6, 0]} step={step} labels={labels} />
     </group>
   );
 }
 
 const MONTHS = 12;
-/** Twelve blocks for twelve monthly payments. They turn red one after another, as they are paid. */
-function Instalments({ step }: { step: Step }) {
+/** Twelve blocks for twelve monthly payments. They turn black one after another, as they are paid. */
+function Instalments({ step, labels }: { step: Step; labels: Labels }) {
   const blocks = useRef<THREE.Group>(null);
   useFrame(() => {
     const paid = MONTHS * 0.6 * smooth(step.current, 2.5, 3.15);
     const shown = smooth(step.current, 2.1, 2.7);
     blocks.current?.children.forEach((block, month) => {
       const material = (block as THREE.Mesh).material as THREE.MeshStandardMaterial;
-      material.color.lerpColors(WHITE, RED, THREE.MathUtils.clamp(paid - month, 0, 1));
+      material.color.lerpColors(WHITE, BLACK, THREE.MathUtils.clamp(paid - month, 0, 1));
       block.scale.y = Math.max(0.02, THREE.MathUtils.clamp(shown * MONTHS * 1.3 - month, 0, 1));
       block.visible = block.scale.y > 0.03;
     });
@@ -162,13 +166,13 @@ function Instalments({ step }: { step: Step }) {
           </mesh>
         ))}
       </group>
-      <Tag position={[3.4, 2.1, 0]} step={step} at={3} red>7 échéances payées sur 12</Tag>
+      <Tag id="paid" position={[3.4, 2.1, 0]} step={step} labels={labels} />
     </group>
   );
 }
 
 const SHEETS = 5;
-/** Invoices rise from the desk and line up above it: white pages with the red band of the AutoNex invoice. */
+/** Invoices rise from the desk and line up above it: white pages with the black band of the app's invoice. */
 function Invoices({ step }: { step: Step }) {
   const sheets = useRef<THREE.Group>(null);
   useFrame(() => {
@@ -186,9 +190,9 @@ function Invoices({ step }: { step: Step }) {
       {Array.from({ length: SHEETS }, (_, index) => (
         <group key={index}>
           <mesh castShadow><boxGeometry args={[1.5, 2.1, 0.04]} /><meshStandardMaterial color="#FFFFFF" roughness={0.7} /></mesh>
-          <mesh position={[0, 0.84, 0.025]}><planeGeometry args={[1.5, 0.42]} /><meshBasicMaterial color="#E11D2A" toneMapped={false} /></mesh>
+          <mesh position={[0, 0.84, 0.025]}><planeGeometry args={[1.5, 0.42]} /><meshBasicMaterial color="#1A1A1A" toneMapped={false} /></mesh>
           {[0.36, 0.12, -0.12, -0.72].map((y, line) => (
-            <mesh key={y} position={[line === 3 ? 0.35 : -0.12, y, 0.025]}><planeGeometry args={[line === 3 ? 0.5 : 0.96, 0.07]} /><meshBasicMaterial color={line === 3 ? "#121316" : SILVER} toneMapped={false} /></mesh>
+            <mesh key={y} position={[line === 3 ? 0.35 : -0.12, y, 0.025]}><planeGeometry args={[line === 3 ? 0.5 : 0.96, 0.07]} /><meshBasicMaterial color={line === 3 ? "#1A1A1A" : SILVER} toneMapped={false} /></mesh>
           ))}
         </group>
       ))}
@@ -200,7 +204,7 @@ function Desk() {
   return (
     <group position={[2.6, 0, -6]}>
       <RoundedBox args={[3.4, 1, 1.3]} radius={0.08} position={[0, 0.5, 0]} castShadow receiveShadow><meshStandardMaterial color="#FFFFFF" roughness={0.6} /></RoundedBox>
-      <mesh position={[-0.7, 1.45, 0]} castShadow><boxGeometry args={[1.2, 0.75, 0.06]} /><meshStandardMaterial color="#2B2D33" roughness={0.4} /></mesh>
+      <mesh position={[-0.7, 1.45, 0]} castShadow><boxGeometry args={[1.2, 0.75, 0.06]} /><meshStandardMaterial color="#2E2E2E" roughness={0.4} /></mesh>
       <mesh position={[-0.7, 1.05, 0]}><boxGeometry args={[0.12, 0.2, 0.12]} /><meshStandardMaterial color={SILVER} /></mesh>
     </group>
   );
@@ -219,7 +223,7 @@ function Building() {
       {/* The sign */}
       <group position={[-5.4, 0.9, -8.13]}>
         {symbol.map((shape, index) => (
-          <mesh key={index}><extrudeGeometry args={[shape, { depth: 0.12, bevelEnabled: false }]} /><meshBasicMaterial color="#E11D2A" toneMapped={false} /></mesh>
+          <mesh key={index}><extrudeGeometry args={[shape, { depth: 0.12, bevelEnabled: false }]} /><meshBasicMaterial color="#1A1A1A" toneMapped={false} /></mesh>
         ))}
       </group>
       {/* Rental bays */}
@@ -227,7 +231,7 @@ function Building() {
         <mesh key={x} position={[x, 0.003, 0]} rotation-x={-Math.PI / 2}><planeGeometry args={[0.1, 6]} /><meshBasicMaterial color={SILVER} /></mesh>
       ))}
       {/* Road */}
-      <mesh position={[0, -0.7, 9]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[240, 240]} /><meshStandardMaterial color={MIST} roughness={1} /></mesh>
+      <mesh position={[0, -0.7, 9]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[240, 240]} /><meshStandardMaterial color={CHALK} roughness={1} /></mesh>
       <mesh position={[0, -0.02, 7.8]} receiveShadow><boxGeometry args={[240, 0.03, 6.2]} /><meshStandardMaterial color={FOG} roughness={1} /></mesh>
       {Array.from({ length: 40 }, (_, index) => (
         <mesh key={index} position={[(index - 20) * 4, 0.004, 9.2]} rotation-x={-Math.PI / 2}><planeGeometry args={[1.8, 0.14]} /><meshBasicMaterial color="#FFFFFF" /></mesh>
@@ -236,7 +240,7 @@ function Building() {
   );
 }
 
-function Model({ step }: { step: Step }) {
+function Model({ step, labels }: { step: Step; labels: Labels }) {
   return (
     <>
       <Building />
@@ -248,14 +252,14 @@ function Model({ step }: { step: Step }) {
       <Parked name="motorcycle-cruiser" x={-8.8} z={0.6} turn={0.6} step={step} at={0} delay={0.44} />
       <Parked name="car-wagon" x={-4.6} z={1.2} turn={0.35} step={step} at={0} delay={0.5} />
       <Parked name="car-pickup" x={9.1} z={0} turn={Math.PI} step={step} />
-      <SoldCar step={step} />
-      <ReturningVan step={step} />
-      <Instalments step={step} />
+      <SoldCar step={step} labels={labels} />
+      <ReturningVan step={step} labels={labels} />
+      <Instalments step={step} labels={labels} />
       <Invoices step={step} />
-      <Tag position={[-7.2, 2.7, -5]} step={step} at={0}>Disponible</Tag>
-      <Tag position={[-10.6, 2, 0.6]} step={step} at={0}>À louer</Tag>
-      <Tag position={[-4.6, 2.5, 1.2]} step={step} at={0}>À vendre</Tag>
-      <Tag position={[9.1, 2.8, 0]} step={step} at={2}>Réservé</Tag>
+      <Tag id="available" position={[-7.2, 2.7, -5]} step={step} labels={labels} />
+      <Tag id="toRent" position={[-10.6, 2, 0.6]} step={step} labels={labels} />
+      <Tag id="toSell" position={[-4.6, 2.5, 1.2]} step={step} labels={labels} />
+      <Tag id="reserved" position={[9.1, 2.8, 0]} step={step} labels={labels} />
     </>
   );
 }
@@ -267,10 +271,13 @@ function FollowScroll({ stepRef, read }: { stepRef: Step; read: () => number }) 
   return null;
 }
 
-export default function ShowroomScene({ active, readStep }: { active: boolean; readStep: () => number }) {
+export default function ShowroomScene({ active, readStep, mirrored }: { active: boolean; readStep: () => number; mirrored: boolean }) {
+  const t = useT();
+  const labels = useRef<HTMLDivElement>(null);
   const step = useRef(0);
   const [dpr, setDpr] = useState(1.5);
   return (
+    <>
     <Canvas
       shadows="percentage"
       frameloop={active ? "always" : "never"}
@@ -279,11 +286,11 @@ export default function ShowroomScene({ active, readStep }: { active: boolean; r
       gl={{ antialias: true, powerPreference: "high-performance", toneMapping: THREE.NoToneMapping }}
       aria-hidden="true"
     >
-      <color attach="background" args={[MIST]} />
-      <fog attach="fog" args={[MIST, 48, 84]} />
+      <color attach="background" args={[CHALK]} />
+      <fog attach="fog" args={[CHALK, 48, 84]} />
       <PerformanceMonitor onDecline={() => setDpr(1)} />
       <FollowScroll stepRef={step} read={readStep} />
-      <CameraPath step={step} />
+      <CameraPath step={step} mirrored={mirrored} />
       <Environment resolution={64} frames={1} environmentIntensity={0.5}>
         <color attach="background" args={["#ffffff"]} />
         <Lightformer intensity={1.5} rotation-x={Math.PI / 2} position={[0, 10, 0]} scale={20} />
@@ -292,7 +299,9 @@ export default function ShowroomScene({ active, readStep }: { active: boolean; r
         position={[-14, 24, 12]} intensity={1.45} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-radius={5}
         shadow-camera-left={-24} shadow-camera-right={24} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-camera-far={70}
       />
-      <Suspense fallback={null}><Model step={step} /></Suspense>
+      <Suspense fallback={null}><Model step={step} labels={labels} /></Suspense>
     </Canvas>
+    <SceneLabels labels={labels} items={Object.entries(TAGS).map(([id, tag]) => ({ ...tag, id, text: t(tag.text) }))} />
+    </>
   );
 }

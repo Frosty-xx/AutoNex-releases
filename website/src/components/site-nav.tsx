@@ -2,15 +2,21 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import LanguageSelector from "./language-selector";
+import { useT } from "./language-provider";
 import styles from "./site-nav.module.css";
 
 const LINKS = [
   { href: "#showroom", label: "Le showroom" },
   { href: "#application", label: "L’application" },
+  { href: "#site-web", label: "Site web" },
+  { href: "#tarifs", label: "Tarifs" },
+  { href: "#bientot", label: "Bientôt" },
 ];
 
 /** Takes the colours of the section behind it. */
 export default function SiteNav() {
+  const t = useT();
   const [tone, setTone] = useState("dark");
   const [top, setTop] = useState(true);
 
@@ -34,12 +40,13 @@ export default function SiteNav() {
 
   return (
     <header className={`${styles.nav} ${top ? styles.top : ""}`} data-nav={tone}>
-      <a href="#accueil" aria-label="AutoNex, haut de la page" className={styles.logo}>
-        <Image src={tone === "light" ? "/brand/AutoNex_Horizontal_FullColor.svg" : tone === "red" ? "/brand/AutoNex_Horizontal_White.svg" : "/brand/AutoNex_Horizontal_Reversed.svg"} alt="" width={158} height={36} priority unoptimized />
+      <a href="#accueil" aria-label={t("Autevo, haut de la page")} className={styles.logo}>
+        <Image src={`/brand/Autevo_Horizontal_${tone === "light" ? "OnLight" : "OnDark"}.svg`} alt="" width={159} height={42} priority unoptimized />
       </a>
-      <nav aria-label="Navigation principale">
-        {LINKS.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
-        <a href="#telecharger" className={styles.download}>Télécharger</a>
+      <nav aria-label={t("Navigation principale")}>
+        {LINKS.map((link) => <a key={link.href} href={link.href}>{t(link.label)}</a>)}
+        <a href="#telecharger" className={styles.download}>{t("Télécharger")}</a>
+        <LanguageSelector />
       </nav>
     </header>
   );

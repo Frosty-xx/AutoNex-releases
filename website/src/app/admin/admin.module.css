@@ -3,7 +3,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: linear-gradient(rgb(18 19 22 / 75%), rgb(18 19 22 / 75%)), url("/brand/AutoNex_Pattern_Chevron_Dark.svg") center / 1600px;
+  background: url("/brand/Autevo_Pattern_Chevron_Dark.svg") center / cover;
 }
 .panel {
   width: min(100%, 400px);
@@ -13,7 +13,7 @@
 }
 .panel h1 { margin: 20px 0 24px; font-size: 1.75rem; }
 .note { color: var(--steel); line-height: 1.6; }
-.note code { color: var(--asphalt); font-weight: 600; }
+.note code { color: var(--carbon); font-weight: 600; }
 .form { display: grid; gap: 10px; }
 .form label { font-weight: 600; font-size: 0.9375rem; }
 .form input {
@@ -23,12 +23,12 @@
   border-radius: 10px;
   font: inherit;
   background: var(--white);
-  color: var(--asphalt);
+  color: var(--carbon);
 }
-.form input[aria-invalid="true"] { border-color: var(--red); }
+.form input[aria-invalid="true"] { border-color: var(--carbon); }
 .form button { margin-top: 8px; }
-.error { color: var(--crimson); font-size: 0.9375rem; line-height: 1.5; }
-.admin { min-height: 100svh; background: var(--mist); }
+.error { color: var(--carbon); font-weight: 600; font-size: 0.9375rem; line-height: 1.5; }
+.admin { min-height: 100svh; background: var(--chalk); }
 .bar {
   display: flex;
   align-items: center;
@@ -47,7 +47,8 @@
   color: var(--steel);
   cursor: pointer;
 }
-.quiet:hover { color: var(--asphalt); }
+.quiet:hover { color: var(--carbon); }
 .content { padding: 64px var(--gutter); max-width: 48rem; }
 .content h1 { font-size: 2.25rem; margin-bottom: 16px; }
 .content p { color: var(--steel); line-height: 1.6; }
+.tools { display: flex; align-items: center; gap: 12px; }

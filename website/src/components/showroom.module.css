@@ -1,7 +1,7 @@
-.showroom { position: relative; background: var(--mist); }
+.showroom { position: relative; background: var(--chalk); }
 .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 /* Keeps the text readable when the camera moves past it. */
-.stage::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: linear-gradient(90deg, var(--mist) 34%, rgb(245 246 248 / 0%) 54%); }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: linear-gradient(90deg, var(--chalk) 34%, rgb(242 242 242 / 0%) 54%); }
 .poster { object-fit: cover; object-position: 78% center; }
 .copy { position: relative; margin-top: -100svh; padding: 0 var(--gutter); pointer-events: none; }
 .copy ol { margin: 0; padding: 0; list-style: none; }
@@ -10,20 +10,12 @@
 .step h3 { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.1; }
 .step p { margin-top: 20px; font-size: 1.125rem; line-height: 1.65; color: var(--graphite); }
 
-.tag {
-  padding: 7px 12px;
-  border-radius: 8px;
-  background: var(--asphalt);
-  color: var(--white);
-  font: 600 0.875rem/1.2 var(--font-text);
-  white-space: nowrap;
-}
-.tagRed { background: var(--red); }
+[dir="rtl"] .stage::after, [dir="rtl"] .poster { transform: scaleX(-1); }
 
 @media (max-width: 1023px) {
   .stage::after { display: none; }
   .copy li { height: 120vh; align-items: flex-end; padding-bottom: 34vh; }
-  .step { width: 100%; max-width: 34rem; padding: 24px; border-radius: 20px; background: var(--white); box-shadow: 0 10px 40px rgb(18 19 22 / 10%); }
+  .step { width: 100%; max-width: 34rem; padding: 24px; border-radius: 20px; background: var(--white); box-shadow: 0 10px 40px rgb(0 0 0 / 10%); }
   .step h3 { font-size: 1.625rem; }
   .step p { margin-top: 12px; font-size: 1rem; }
 }

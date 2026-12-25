@@ -1,6 +1,7 @@
 import { SITE } from "./site";
 
-export type Release = { version: string; url: string; size: string | null; date: string | null };
+/** `size` in megabytes, `date` as an ISO date. */
+export type Release = { version: string; url: string; size: number | null; date: string | null };
 
 /**
  * The newest installer, read from the same latest.yml that installed copies use for their updates.
@@ -25,10 +26,8 @@ export async function latestRelease(): Promise<Release | null> {
     return {
       version,
       url: `${SITE.releases}/download/v${version}/${file}`,
-      size: bytes ? `${Math.round(bytes / 1_000_000)}\u00a0Mo` : null,
-      date: Number.isNaN(date.getTime())
-        ? null
-        : new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Africa/Algiers" }).format(date),
+      size: bytes ? Math.round(bytes / 1_000_000) : null,
+      date: Number.isNaN(date.getTime()) ? null : date.toISOString(),
     };
   } catch {
     return null;

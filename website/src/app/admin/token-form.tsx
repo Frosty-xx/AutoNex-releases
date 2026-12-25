@@ -1,14 +1,16 @@
 "use client";
 
 import { useActionState } from "react";
+import { useT } from "@/components/language-provider";
 import { signIn } from "./actions";
 import styles from "./admin.module.css";
 
 export default function TokenForm() {
+  const t = useT();
   const [error, action, pending] = useActionState(signIn, null);
   return (
     <form action={action} className={styles.form}>
-      <label htmlFor="token">Jeton d’accès</label>
+      <label htmlFor="token">{t("Jeton d’accès")}</label>
       <input
         id="token"
         name="token"
@@ -19,8 +21,8 @@ export default function TokenForm() {
         aria-invalid={Boolean(error)}
         aria-describedby={error ? "token-error" : undefined}
       />
-      {error ? <p id="token-error" role="alert" className={styles.error}>{error}</p> : null}
-      <button type="submit" className="button button--red" disabled={pending}>{pending ? "Vérification…" : "Entrer"}</button>
+      {error ? <p id="token-error" role="alert" className={styles.error}>{t(error)}</p> : null}
+      <button type="submit" className="button button--dark" disabled={pending}>{t(pending ? "Vérification…" : "Entrer")}</button>
     </form>
   );
 }

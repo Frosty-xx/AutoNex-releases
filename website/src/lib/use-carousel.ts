@@ -4,9 +4,10 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
 /**
  * Index, arrows, keyboard and drag for a carousel. `position` is a decimal while dragging, so the slides follow the hand.
+ * `mirrored` is for Arabic: the next slide is on the left.
  * With `loop`, the index keeps counting past the ends: read the slide with `current`.
  */
-export function useCarousel(count: number, { loop = false, slideWidth = 420 } = {}) {
+export function useCarousel(count: number, { loop = false, slideWidth = 420, mirrored = false } = {}) {
   const [index, setIndex] = useState(0);
   const [offset, setOffset] = useState(0);
   const start = useRef<{ x: number; id: number } | null>(null);
@@ -43,7 +44,7 @@ export function useCarousel(count: number, { loop = false, slideWidth = 420 } = 
       },
       onPointerMove(event: PointerEvent<HTMLElement>) {
         if (!start.current) return;
-        const moved = (start.current.x - event.clientX) / slideWidth;
+        const moved = ((start.current.x - event.clientX) / slideWidth) * (mirrored ? -1 : 1);
         if (!dragging && Math.abs(moved) < 0.015) return;
         if (!dragging) { event.currentTarget.setPointerCapture(start.current.id); setDragging(true); }
         const beyond = clamp(index + moved) !== index + moved;
@@ -53,8 +54,8 @@ export function useCarousel(count: number, { loop = false, slideWidth = 420 } = 
       onPointerCancel: end,
     },
     onKeyDown(event: KeyboardEvent) {
-      if (event.key === "ArrowRight") goTo(index + 1);
-      else if (event.key === "ArrowLeft") goTo(index - 1);
+      if (event.key === (mirrored ? "ArrowLeft" : "ArrowRight")) goTo(index + 1);
+      else if (event.key === (mirrored ? "ArrowRight" : "ArrowLeft")) goTo(index - 1);
       else return;
       event.preventDefault();
     },

@@ -1,0 +1,35 @@
+.root { position: relative; }
+/* The button is larger than its plate, to be easy to touch. */
+.trigger { display: grid; place-items: center; min-width: 48px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.plate {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 28px;
+  padding: 0 7px;
+  border: 1.5px solid var(--carbon);
+  border-radius: 6px;
+  background: var(--chalk);
+  box-shadow: 0 0 0 1.5px var(--chalk);
+  color: var(--carbon);
+  font: 700 0.875rem/1 var(--font-display);
+}
+/* Arabic letters hang below their line. */
+.trigger .plate:lang(ar) { padding-bottom: 6px; }
+.panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 100%;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--carbon);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 14%), 0 16px 32px -8px rgb(0 0 0 / 60%);
+  animation: appear 0.16s ease-out;
+}
+.panel .plate { min-width: 104px; height: 36px; border-color: var(--chalk); background: var(--carbon); box-shadow: none; color: var(--chalk); cursor: pointer; }
+.panel .plate:hover { background: var(--graphite); }
+.panel .plate[aria-checked="true"] { background: var(--chalk); color: var(--carbon); }
+@keyframes appear { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }

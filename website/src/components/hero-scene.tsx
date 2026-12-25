@@ -9,13 +9,14 @@ import { sectionProgress, smooth } from "@/lib/scroll";
 import { LEG_ANGLE, symbolRows } from "./symbol-shapes";
 
 /**
- * The opening scene. The car drives out between the legs of a giant AutoNex symbol and stops on its podium.
+ * The opening scene. The car drives out between the legs of a giant Autevo symbol and stops on its podium.
  * Scrolling then takes the camera past the car and through the symbol, into the white showroom of the next section.
  *
  * The podium, the lighting and the way the car is placed come from the 3D home page of the showroom websites.
  */
-const ASPHALT = "#121316";
-const RED = "#E11D2A";
+const BLACK = "#000000";
+const CHALK = "#F2F2F2";
+const SIDE = "#8A8A8A";
 const CAR_LENGTH = 4.8;
 const PODIUM_RADIUS = 3.4;
 const PODIUM_HEIGHT = 0.16;
@@ -29,7 +30,7 @@ const DRIVE_SECONDS = 3.2;
 
 type Motion = { arrival: number };
 
-function Car({ reducedMotion, motionRef }: { reducedMotion: boolean; motionRef: RefObject<Motion> }) {
+function Car({ reducedMotion, mirrored, motionRef }: { reducedMotion: boolean; mirrored: boolean; motionRef: RefObject<Motion> }) {
   const { scene } = useGLTF(SHOWROOM_CAR);
   const gl = useThree((state) => state.gl);
   const group = useRef<THREE.Group>(null);
@@ -87,7 +88,7 @@ function Car({ reducedMotion, motionRef }: { reducedMotion: boolean; motionRef: 
       d.velocity = THREE.MathUtils.damp(d.velocity, 0, 3, step);
       d.turned += d.velocity + (reducedMotion ? 0 : SPIN * step);
     }
-    car.rotation.y = THREE.MathUtils.lerp(FACING_CAMERA, THREE_QUARTER, smooth(m.arrival, 0.42, 1)) + d.turned;
+    car.rotation.y = THREE.MathUtils.lerp(FACING_CAMERA, mirrored ? Math.PI - THREE_QUARTER : THREE_QUARTER, smooth(m.arrival, 0.42, 1)) + d.turned;
   });
 
   return (
@@ -98,12 +99,12 @@ function Car({ reducedMotion, motionRef }: { reducedMotion: boolean; motionRef: 
   );
 }
 
-/** The symbol as architecture: flat Ignition Red, never tilted. Its rows light up from the top down. */
+/** The symbol as architecture: flat Chalk, never tilted. Its rows light up from the top down. */
 function Gate({ reducedMotion }: { reducedMotion: boolean }) {
   const rows = useMemo(() => symbolRows(GATE_HEIGHT), []);
   const materials = useMemo(() => rows.map(() => [
-    new THREE.MeshBasicMaterial({ color: RED, toneMapped: false }),
-    new THREE.MeshBasicMaterial({ color: "#A8101D", toneMapped: false }),
+    new THREE.MeshBasicMaterial({ color: CHALK, toneMapped: false }),
+    new THREE.MeshBasicMaterial({ color: SIDE, toneMapped: false }),
   ]), [rows]);
   const time = useRef(0);
 
@@ -111,8 +112,8 @@ function Gate({ reducedMotion }: { reducedMotion: boolean }) {
     time.current += Math.min(delta, 0.05);
     materials.forEach(([front, side], row) => {
       const lit = reducedMotion ? 1 : 0.1 + 0.9 * smooth(time.current, row * 0.22, row * 0.22 + 0.35);
-      front.color.set(RED).multiplyScalar(lit);
-      side.color.set("#A8101D").multiplyScalar(lit);
+      front.color.set(CHALK).multiplyScalar(lit);
+      side.color.set(SIDE).multiplyScalar(lit);
     });
   });
 
@@ -127,7 +128,7 @@ function Gate({ reducedMotion }: { reducedMotion: boolean }) {
   );
 }
 
-function Hall({ detailed }: { detailed: boolean }) {
+function Hall({ detailed, mirrored }: { detailed: boolean; mirrored: boolean }) {
   return (
     <>
       <mesh rotation-x={-Math.PI / 2}>
@@ -135,28 +136,28 @@ function Hall({ detailed }: { detailed: boolean }) {
         {detailed ? (
           <MeshReflectorMaterial
             blur={[420, 120]} resolution={1024} mixBlur={1} mixStrength={18} mixContrast={1.1} roughness={0.85}
-            depthScale={1} minDepthThreshold={0.3} maxDepthThreshold={1.5} color="#17191d" metalness={0.55} mirror={0.7}
+            depthScale={1} minDepthThreshold={0.3} maxDepthThreshold={1.5} color="#161616" metalness={0.55} mirror={0.7}
           />
-        ) : <meshStandardMaterial color="#15171b" roughness={0.42} metalness={0.45} />}
+        ) : <meshStandardMaterial color="#141414" roughness={0.42} metalness={0.45} />}
       </mesh>
 
       {/* Light bars in the wall, leaning at the angle of the symbol. None behind the text. */}
-      <group position={[0, 0, -17]}>
+      <group position={[0, 0, -17]} scale-x={mirrored ? -1 : 1}>
         {[11, 16, 21].map((x) => (
           <mesh key={x} position={[x, 4, 0]} rotation-z={LEG_ANGLE}>
             <planeGeometry args={[0.12, 6.4]} />
-            <meshBasicMaterial color={[1.5, 1.5, 1.6]} toneMapped={false} fog={false} />
+            <meshBasicMaterial color={[1.5, 1.5, 1.5]} toneMapped={false} fog={false} />
           </mesh>
         ))}
       </group>
 
       <mesh position-y={PODIUM_HEIGHT / 2}>
         <cylinderGeometry args={[PODIUM_RADIUS, PODIUM_RADIUS + 0.04, PODIUM_HEIGHT, 128]} />
-        <meshStandardMaterial color="#0d0e11" metalness={0.35} roughness={0.4} />
+        <meshStandardMaterial color="#0c0c0c" metalness={0.35} roughness={0.4} />
       </mesh>
       <mesh position-y={0.012} rotation-x={-Math.PI / 2}>
         <ringGeometry args={[PODIUM_RADIUS + 0.05, PODIUM_RADIUS + 0.09, 160]} />
-        <meshBasicMaterial color={[3, 3, 3.2]} toneMapped={false} />
+        <meshBasicMaterial color={[3, 3, 3]} toneMapped={false} />
       </mesh>
     </>
   );
@@ -166,18 +167,18 @@ function StudioLights() {
   return (
     <>
       <Environment resolution={256} frames={1} background={false} environmentIntensity={1.1}>
-        <color attach="background" args={["#030304"]} />
+        <color attach="background" args={["#030303"]} />
         <Lightformer intensity={2.2} rotation-x={Math.PI / 2} position={[0, 8, 0]} scale={[10, 8, 1]} />
         {[-7, -3.5, 3.5, 7].map((z) => <Lightformer key={z} intensity={3} rotation-x={Math.PI / 2} position={[0, 7, z]} scale={[16, 0.5, 1]} />)}
         <Lightformer intensity={1.9} rotation-y={Math.PI / 2} position={[-10, 1.6, 0]} scale={[24, 1.6, 1]} />
         <Lightformer intensity={1.9} rotation-y={-Math.PI / 2} position={[10, 1.6, 0]} scale={[24, 1.6, 1]} />
         <Lightformer intensity={1.6} position={[0, 2, 12]} scale={[16, 4, 1]} />
         {/* The symbol, caught in the bodywork */}
-        <Lightformer color={RED} intensity={3} position={[0, 4, -9]} scale={[8, 6, 1]} />
+        <Lightformer color={CHALK} intensity={3} position={[0, 4, -9]} scale={[8, 6, 1]} />
       </Environment>
-      <hemisphereLight args={["#e7e9ed", "#121316", 0.35]} />
-      <spotLight position={[0, 9, 0.5]} angle={0.42} penumbra={0.85} intensity={160} distance={30} decay={1.4} color="#f5f6f8" />
-      <spotLight position={[-4, 8, 4]} angle={0.35} penumbra={1} intensity={60} distance={30} decay={1.4} color="#f5f6f8" />
+      <hemisphereLight args={["#e6e6e6", "#1a1a1a", 0.35]} />
+      <spotLight position={[0, 9, 0.5]} angle={0.42} penumbra={0.85} intensity={160} distance={30} decay={1.4} color="#f2f2f2" />
+      <spotLight position={[-4, 8, 4]} angle={0.35} penumbra={1} intensity={60} distance={30} decay={1.4} color="#f2f2f2" />
     </>
   );
 }
@@ -186,19 +187,20 @@ const lookFrom = new THREE.Vector3();
 const lookTo = new THREE.Vector3();
 
 /** From the opening view, over the car, then between the legs of the symbol. */
-function CameraPath({ section, still }: { section: RefObject<HTMLElement | null>; still: boolean }) {
+function CameraPath({ section, still, mirrored }: { section: RefObject<HTMLElement | null>; still: boolean; mirrored: boolean }) {
   const { width, height } = useThree((state) => state.size);
   const current = useRef(0);
   const { path, wide } = useMemo(() => {
     const aspect = width / Math.max(1, height);
     const wide = width >= 1024;
+    const side = mirrored ? -1 : 1;
     const distance = wide ? (aspect < 1.6 ? 14.5 : 13.5) : aspect < 0.7 ? 21 : 15;
-    const start = new THREE.Vector3(0.36, 0, 1).normalize().multiplyScalar(distance).setY(wide ? 2 : 2.4);
+    const start = new THREE.Vector3(0.36 * side, 0, 1).normalize().multiplyScalar(distance).setY(wide ? 2 : 2.4);
     return {
       wide,
-      path: new THREE.CatmullRomCurve3([start, new THREE.Vector3(1.6, 3.4, 6.5), new THREE.Vector3(0, 3.1, 0), new THREE.Vector3(0, 1.8, GATE_Z), new THREE.Vector3(0, 1.8, -13)]),
+      path: new THREE.CatmullRomCurve3([start, new THREE.Vector3(1.6 * side, 3.4, 6.5), new THREE.Vector3(0, 3.1, 0), new THREE.Vector3(0, 1.8, GATE_Z), new THREE.Vector3(0, 1.8, -13)]),
     };
-  }, [width, height]);
+  }, [width, height, mirrored]);
 
   const daylight = useRef<THREE.MeshBasicMaterial>(null);
   useLayoutEffect(() => { current.current = still ? 0 : sectionProgress(section.current); }, [section, still]);
@@ -213,8 +215,8 @@ function CameraPath({ section, still }: { section: RefObject<HTMLElement | null>
     camera.lookAt(lookFrom.lerp(lookTo, smooth(p, 0.12, 0.7)));
     // Moves the car to the right of the text, or below it on a phone, and back to the centre while scrolling.
     const shift = 1 - smooth(p, 0.05, 0.5);
-    camera.setViewOffset(width, height, wide ? -width * 0.2 * shift : 0, (wide ? 0 : -height * 0.2) * shift, width, height);
-    if (daylight.current) daylight.current.color.set("#F5F6F8").multiplyScalar(smooth(p, 0.12, 0.6));
+    camera.setViewOffset(width, height, wide ? width * (mirrored ? 0.2 : -0.2) * shift : 0, (wide ? 0 : -height * 0.2) * shift, width, height);
+    if (daylight.current) daylight.current.color.set("#F2F2F2").multiplyScalar(smooth(p, 0.12, 0.6));
   });
 
   // The white showroom that waits behind the symbol. It lights up as the camera comes closer.
@@ -226,10 +228,11 @@ function CameraPath({ section, still }: { section: RefObject<HTMLElement | null>
   );
 }
 
-export default function HeroScene({ section, active, reducedMotion, onReady }: {
+export default function HeroScene({ section, active, reducedMotion, mirrored, onReady }: {
   section: RefObject<HTMLElement | null>;
   active: boolean;
   reducedMotion: boolean;
+  mirrored: boolean;
   onReady: () => void;
 }) {
   const [detailed, setDetailed] = useState(() => !window.matchMedia("(max-width: 767px)").matches && (navigator.hardwareConcurrency ?? 8) > 4);
@@ -246,15 +249,15 @@ export default function HeroScene({ section, active, reducedMotion, onReady }: {
       aria-hidden="true"
       style={{ touchAction: "pan-y", cursor: "grab" }}
     >
-      <color attach="background" args={[ASPHALT]} />
-      <fog attach="fog" args={[ASPHALT, 16, 36]} />
+      <color attach="background" args={[BLACK]} />
+      <fog attach="fog" args={[BLACK, 16, 36]} />
       <PerformanceMonitor onDecline={slower} onFallback={slower} />
-      <CameraPath section={section} still={reducedMotion} />
+      <CameraPath section={section} still={reducedMotion} mirrored={mirrored} />
       <StudioLights />
-      <Hall detailed={detailed} />
+      <Hall detailed={detailed} mirrored={mirrored} />
       <Suspense fallback={null}>
         <Gate reducedMotion={reducedMotion} />
-        <Car reducedMotion={reducedMotion} motionRef={motion} />
+        <Car mirrored={mirrored} reducedMotion={reducedMotion} motionRef={motion} />
         <Ready onReady={onReady} />
       </Suspense>
     </Canvas>

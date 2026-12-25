@@ -1,0 +1,21 @@
+.section { scroll-margin-top: 112px; padding: 0 var(--gutter) clamp(80px, 11vw, 152px); background: var(--white); }
+.section h2 { max-width: 14em; font-size: var(--h2); line-height: 1.08; }
+.offers { display: grid; grid-template-columns: 3fr 2fr; margin-top: clamp(36px, 5vw, 64px); }
+.app, .site { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 4vw, 56px); }
+.app { background: var(--signature); color: var(--white); border-start-start-radius: 24px; border-end-start-radius: 24px; }
+.site { background: var(--chalk); border-start-end-radius: 24px; border-end-end-radius: 24px; }
+.offers h3 { font-size: 1.25rem; }
+.price { margin: 12px 0 16px; font: 700 clamp(2rem, 3.4vw, 3.25rem)/1.15 var(--font-display); letter-spacing: -0.02em; }
+.price:lang(ar) { letter-spacing: 0; line-height: 1.4; }
+.offers p:not(.price) { max-width: 32rem; line-height: 1.65; }
+.app p:not(.price) { color: var(--silver); }
+.site p:not(.price) { color: var(--graphite); }
+.offers :global(.button) { margin-top: auto; }
+.offers p + :global(.button) { margin-top: 28px; }
+.offers .address { margin-top: 14px; font-size: 0.9375rem; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .offers { grid-template-columns: 1fr; }
+  .app { border-radius: 24px 24px 0 0; }
+  .site { border-radius: 0 0 24px 24px; }
+}

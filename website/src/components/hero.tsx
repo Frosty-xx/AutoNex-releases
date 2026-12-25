@@ -8,6 +8,7 @@ import { use3d, useOnScreen, useReducedMotion } from "@/lib/browser";
 import { SHOWROOM_CAR } from "@/lib/models";
 import { sectionProgress, smooth } from "@/lib/scroll";
 import type { Release } from "@/lib/release";
+import { useLanguage, useT } from "./language-provider";
 import DownloadButton from "./download-button";
 import SceneBoundary from "./scene-boundary";
 import styles from "./hero.module.css";
@@ -18,6 +19,8 @@ const poster = <Image src="/posters/hero.webp" alt="" fill priority sizes="100vw
 
 export default function Hero({ release }: { release: Release | null }) {
   preload(SHOWROOM_CAR, { as: "fetch", crossOrigin: "anonymous" });
+  const t = useT();
+  const { mirrored } = useLanguage();
   const section = useRef<HTMLElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const veil = useRef<HTMLDivElement>(null);
@@ -52,17 +55,17 @@ export default function Hero({ release }: { release: Release | null }) {
         <div className={`${styles.scene} ${ready || !show3d ? styles.sceneReady : ""}`}>
           {show3d ? (
             <SceneBoundary fallback={poster}>
-              <HeroScene section={section} active={visible} reducedMotion={reducedMotion} onReady={onReady} />
+              <HeroScene section={section} active={visible} reducedMotion={reducedMotion} mirrored={mirrored} onReady={onReady} />
             </SceneBoundary>
           ) : poster}
         </div>
         <div ref={veil} className={styles.veil} aria-hidden="true" />
         <div ref={copy} className={styles.copy}>
-          <h1 id="hero-title">Gérez votre showroom plus intelligemment.</h1>
-          <p>Stock, ventes, locations, échéances et factures dans une seule application Windows, qui fonctionne même sans Internet.</p>
+          <h1 id="hero-title">{t("Gérez votre showroom plus intelligemment.")}</h1>
+          <p>{t("Stock, ventes, locations, échéances et factures dans une seule application Windows, qui fonctionne même sans Internet.")}</p>
           <div className={styles.actions}>
-            <DownloadButton release={release} />
-            <a href="#showroom" className="button button--line">Visiter le showroom</a>
+            <DownloadButton release={release} light />
+            <a href="#showroom" className="button button--line">{t("Visiter le showroom")}</a>
           </div>
         </div>
         <div ref={daylight} className={styles.daylight} aria-hidden="true" />
