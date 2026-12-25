@@ -1,8 +1,8 @@
-# AutoNex
+# Autevo
 
 **Showroom management for car and motorcycle dealers, as a Windows desktop app.**
 
-AutoNex gives a vehicle showroom one place to run the daily work: stock, sales,
+Autevo gives a vehicle showroom one place to run the daily work: stock, sales,
 rentals, invoices and customers.
 
 ## Features
@@ -17,17 +17,18 @@ rentals, invoices and customers.
 ## Install
 
 1. Go to the [latest release](../../releases/latest).
-2. Download `AutoNex-Setup-X.X.X.exe`.
-3. Run the installer and launch **AutoNex** from the Start menu or desktop shortcut.
+2. Download `Autevo-Setup-X.X.X.exe`.
+3. Run the installer and launch **Autevo** from the Start menu or desktop shortcut.
 
-**Requirements:** Windows 10 or 11 (64-bit) and an internet connection.
+**Requirements:** Windows 10 or 11 (64-bit). Autevo works offline: an internet connection is
+only needed for updates and for the optional client website.
 
 > **Windows SmartScreen:** the installer is not code-signed yet, so Windows may show
 > "Windows protected your PC". Click **More info → Run anyway**.
 
 ## Updates
 
-AutoNex checks for updates on launch and while it runs. When one is ready, it asks
+Autevo checks for updates on launch and while it runs. When one is ready, it asks
 whether to restart now or later. There is nothing to download by hand.
 
 ## Support
