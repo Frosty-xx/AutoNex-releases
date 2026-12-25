@@ -149,5 +149,10 @@
   "Ce jeton n’est pas le bon. Vérifiez qu’il est copié en entier.": "رمز الدخول غير صحيح. تأكد من نسخه كاملًا.",
   "Autevo, retour au site": "Autevo، العودة إلى الموقع",
   "Se déconnecter": "تسجيل الخروج",
-  "Rien à gérer pour le moment. Les sites des showrooms et les statistiques prendront place ici.": "لا شيء لإدارته حاليًا. ستوضع هنا مواقع المعارض والإحصاءات."
+  "Rien à gérer pour le moment. Les sites des showrooms et les statistiques prendront place ici.": "لا شيء لإدارته حاليًا. ستوضع هنا مواقع المعارض والإحصاءات.",
+  "La page Acheter": "صفحة الشراء",
+  "Vos véhicules en vente, avec leur photo, leur prix et leur kilométrage. Vos clients filtrent par marque, budget, carburant ou boîte.": "مركباتك المعروضة للبيع، بصورها وأسعارها والمسافة المقطوعة. يصفّي عملاؤك حسب العلامة أو الميزانية أو الوقود أو علبة السرعة.",
+  "La page Louer": "صفحة الاستئجار",
+  "Le tarif par jour de chaque véhicule. Ceux qui sont déjà loués ou réservés le disent, avec les dates.": "السعر اليومي لكل مركبة. والمركبات المؤجرة أو المحجوزة تظهر كذلك مع التواريخ.",
+  "{title} d’un showroom d’exemple": "{title} لمعرض سيارات نموذجي"
 }
