@@ -17,6 +17,12 @@ const DESIGNS = [
   { id: "turntable", name: "Plateau tournant", text: "La voiture tourne dans un showroom sombre." },
 ];
 
+/** The pages that every website has, whatever its home page. */
+const PAGES = [
+  { id: "acheter", title: "La page Acheter", text: "Vos véhicules en vente, avec leur photo, leur prix et leur kilométrage. Vos clients filtrent par marque, budget, carburant ou boîte." },
+  { id: "louer", title: "La page Louer", text: "Le tarif par jour de chaque véhicule. Ceux qui sont déjà loués ou réservés le disent, avec les dates." },
+];
+
 const POINTS = [
   { icon: PaintBrush, title: "À la couleur du showroom", text: "La scène 3D, les boutons et les titres prennent votre couleur." },
   { icon: PencilSimple, title: "Vos textes et vos photos", text: "Écrivez vos phrases, ajoutez jusqu’à 4 photos, et voyez le résultat en direct dans l’application." },
@@ -79,6 +85,22 @@ export default function Websites() {
           <p>{t(design.text)}</p>
         </div>
         <button type="button" className="round round--light" aria-label={t("Page suivante")} onClick={carousel.next}><CaretRight size={20} weight="bold" aria-hidden="true" /></button>
+      </div>
+
+      <div className={styles.pages}>
+        {PAGES.map(({ id, title, text }) => (
+          <article key={id} className={styles.page}>
+            <div className={styles.words}>
+              <h3>{t(title)}</h3>
+              <p>{t(text)}</p>
+            </div>
+            <div className={styles.shot}>
+              <Image src={`/sites/${language}/${id}.webp`} alt="" width={1600} height={1000} sizes="320px" className={styles.glow} />
+              <Image src={`/sites/${language}/${id}.webp`} alt={t("{title} d’un showroom d’exemple", { title: t(title) })} width={1600} height={1000} sizes="(max-width: 900px) 92vw, 860px" className={styles.screen} />
+              <Image src={`/sites/${language}/${id}-phone.webp`} alt="" width={585} height={1266} sizes="200px" className={styles.phone} />
+            </div>
+          </article>
+        ))}
       </div>
 
       <ul className={styles.points}>

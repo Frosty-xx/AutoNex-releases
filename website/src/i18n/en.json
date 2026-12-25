@@ -149,5 +149,10 @@
   "Ce jeton n’est pas le bon. Vérifiez qu’il est copié en entier.": "This token is not the right one. Check that all of it was copied.",
   "Autevo, retour au site": "Autevo, back to the website",
   "Se déconnecter": "Sign out",
-  "Rien à gérer pour le moment. Les sites des showrooms et les statistiques prendront place ici.": "Nothing to manage yet. The showrooms’ websites and the statistics will go here."
+  "Rien à gérer pour le moment. Les sites des showrooms et les statistiques prendront place ici.": "Nothing to manage yet. The showrooms’ websites and the statistics will go here.",
+  "La page Acheter": "The Buy page",
+  "Vos véhicules en vente, avec leur photo, leur prix et leur kilométrage. Vos clients filtrent par marque, budget, carburant ou boîte.": "Your vehicles for sale, with their photo, price and mileage. Your customers filter by make, budget, fuel or gearbox.",
+  "La page Louer": "The Rent page",
+  "Le tarif par jour de chaque véhicule. Ceux qui sont déjà loués ou réservés le disent, avec les dates.": "The daily rate of each vehicle. Those already rented or reserved say so, with the dates.",
+  "{title} d’un showroom d’exemple": "{title} of a sample showroom"
 }
