@@ -12,10 +12,15 @@ npm run admin-token   # once: creates the key of /admin in .env.local and shows 
 npm run dev           # http://localhost:3000
 ```
 
+For the showrooms and codes in /admin, add two lines to `.env.local`: `SUPABASE_URL` and `SUPABASE_SECRET_KEY`
+(Supabase > Project Settings > API Keys > secret key). The secret key opens the whole database: keep it out of the code
+and of any variable that starts with `NEXT_PUBLIC_`.
+
 ## Put it online (Vercel)
 
 1. Import this repository and set **Root Directory** to `website`.
 2. Add the environment variable `ADMIN_TOKEN` (32 characters or more). Use another value than on your PC.
+3. Add `SUPABASE_URL` and `SUPABASE_SECRET_KEY`, for the showrooms and codes in /admin.
 
 A new token signs everyone out. This repository is public: never commit the token.
 
@@ -27,7 +32,9 @@ A new token signs everyone out. This repository is public: never commit the toke
 - `src/components/`: one file per section. The 3D scenes are `hero-scene`, `showroom-scene`, `vehicles-scene`
   and `tracking-scene`. Their labels are in `scene-labels`: do not use the `Html` component of drei, which breaks when a scene closes.
   Without WebGL, or in data-saver mode, `public/posters/` replaces them.
-- `src/app/admin/`: the private page. Call `hasSession()` first in every new admin page **and** action.
+- `src/app/admin/`: the private pages (showrooms, website codes, statistics). Call `hasSession()` first in every new admin page **and** action.
+- `src/lib/showrooms.ts`: the only file that talks to the database, through the functions of `supabase/admin_websites.sql`
+  (already applied to the project). Turning a website off puts its end date on yesterday, which every copy of the app understands.
 - `src/app/globals.css`: the brand colours and type.
 - `src/i18n/`: the French text in the code is the key, `t("Télécharger")`, and `en.json` and `ar.json` hold the translations.
   After a change, run `npm run check-texts`: it lists what is missing. Arabic goes from right to left, scenes included.
