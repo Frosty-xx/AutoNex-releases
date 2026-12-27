@@ -9,6 +9,8 @@ rentals, invoices and customers.
 
 - **Vehicle inventory:** cars and motorcycles for sale or for rent, with photos and specs
 - **Sales and rentals:** register a sale or a rental and track what is out on loan
+- **Condition reports:** photos of a rented vehicle before and after the rental, side by side, to print or save as a PDF
+- **Website orders:** purchase and rental requests from the showroom's own website, received in the app
 - **Invoices:** generated automatically from the sale or rental data, ready to print
 - **Financing:** installment plans for financed sales
 - **Customers and orders:** customer records, order status and history

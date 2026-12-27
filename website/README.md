@@ -39,7 +39,8 @@ A new token signs everyone out. This repository is public: never commit the toke
 - `src/i18n/`: the French text in the code is the key, `t("Télécharger")`, and `en.json` and `ar.json` hold the translations.
   After a change, run `npm run check-texts`: it lists what is missing. Arabic goes from right to left, scenes included.
 - `public/screens/<language>/`: real screens of the app, with invented customers and vehicles. 1800 x 1125 pixels.
-- `public/sites/<language>/`: the six home pages of the showroom websites. 1600 x 1000 pixels, and 585 x 1266 for the phones. `acheter` and `louer` are the Buy and Rent pages, at the same sizes.
+- `public/sites/<language>/`: the six home pages of the showroom websites. 1600 x 1000 pixels, and 585 x 1266 for the phones. `acheter` and `louer` are the Buy and Rent pages, at the same sizes. `order-phone` is the booking form of a rental.
+- `public/etat-des-lieux/`: the car at its departure and at its return, 1600 x 1000 pixels, rendered from `showroom-car.glb`.
   To renew a picture, replace the file under the same name.
 
 ## Credits
