@@ -3,7 +3,10 @@
 **Showroom management for car and motorcycle dealers, as a Windows desktop app.**
 
 Autevo gives a vehicle showroom one place to run the daily work: stock, sales,
-rentals, invoices and customers.
+rentals, invoices and customers. It works offline, in French, English and Arabic.
+
+This repository holds the installers and the updates. See Autevo in pictures on
+**[autevo-ten.vercel.app](https://autevo-ten.vercel.app)**.
 
 ## Features
 
@@ -14,7 +17,8 @@ rentals, invoices and customers.
 - **Invoices:** generated automatically from the sale or rental data, ready to print
 - **Financing:** installment plans for financed sales
 - **Customers and orders:** customer records, order status and history
-- **Automatic updates:** new versions download in the background and install when you restart
+- **Backup:** save everything to a folder or a USB drive, and restore it on another PC
+- **Showroom website (optional):** the showroom's own website, fed by the app. It needs an activation code
 
 ## Install
 
@@ -30,8 +34,12 @@ only needed for updates and for the optional client website.
 
 ## Updates
 
-Autevo checks for updates on launch and while it runs. When one is ready, it asks
-whether to restart now or later. There is nothing to download by hand.
+Autevo looks for a new version when it opens and every 4 hours. When there is one, a
+button appears at the top of the window: click it to download the update, then install it
+at once or when you close Autevo. An update keeps your data.
+
+Autevo was called AutoNex until December 2026, and this repository was called
+AutoNex-releases. Older copies still find their updates here.
 
 ## Support
 
