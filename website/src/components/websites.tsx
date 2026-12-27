@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { CaretLeft, CaretRight, PaintBrush, PencilSimple, WhatsappLogo } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight, DeviceMobile, PaintBrush, PencilSimple, WhatsappLogo } from "@phosphor-icons/react";
 import { useCarousel } from "@/lib/use-carousel";
 import { mailto } from "@/lib/site";
 import { useLanguage, useT } from "./language-provider";
@@ -15,6 +15,16 @@ const DESIGNS = [
   { id: "exploded", name: "Vue éclatée", text: "La voiture s’ouvre pièce par pièce, sur fond clair." },
   { id: "blueprint", name: "Plan technique", text: "La voiture se dessine trait par trait." },
   { id: "turntable", name: "Plateau tournant", text: "La voiture tourne dans un showroom sombre." },
+  { id: "studio", name: "Studio noir", text: "Une voiture de sport argentée, éclairée dans le noir." },
+  { id: "sunset", name: "Coucher de soleil", text: "Une voiture sur une piste, feux allumés." },
+  { id: "coast", name: "Route côtière", text: "La route longe la mer, dans la brume du soir." },
+];
+
+/** The two kinds of home page, and where each one starts in the list above. */
+const FIRST_PHOTO = DESIGNS.findIndex(({ id }) => id === "studio");
+const KINDS = [
+  { name: "En 3D", start: 0 },
+  { name: "En photo", start: FIRST_PHOTO },
 ];
 
 /** The pages that every website has, whatever its home page. */
@@ -30,6 +40,7 @@ const POINTS = [
   { icon: PaintBrush, title: "À la couleur du showroom", text: "La scène 3D, les boutons et les titres prennent votre couleur." },
   { icon: PencilSimple, title: "Vos textes et vos photos", text: "Écrivez vos phrases, ajoutez jusqu’à 4 photos, et voyez le résultat en direct dans l’application." },
   { icon: WhatsappLogo, title: "Votre stock, à jour", text: "Vos véhicules disponibles suivent l’application. Vos clients vous écrivent sur WhatsApp." },
+  { icon: DeviceMobile, title: "Fluide sur téléphone", text: "Un téléphone trop lent pour la 3D affiche une photo à la place." },
 ];
 
 /** The showrooms' own websites. Each picture lights the floor under it: the only colours of the page are theirs. */
@@ -39,12 +50,22 @@ export default function Websites() {
   const carousel = useCarousel(DESIGNS.length, { loop: true, slideWidth: 760, mirrored });
   const count = DESIGNS.length;
   const design = DESIGNS[carousel.current];
+  /** How far a page is from the middle, by the shortest way round, so that the first page follows the last one. */
+  const awayFrom = (i: number, position: number) => ((((i - position) % count) + count * 1.5) % count) - count / 2;
+  const goToPage = (i: number) => carousel.goTo(carousel.index + Math.round(awayFrom(i, carousel.index)));
 
   return (
     <section id="site-web" aria-labelledby="websites-title" className={styles.section} data-tone="dark">
       <div className={styles.head}>
         <h2 id="websites-title">{t("Un site pour vos clients, avec une page d’accueil sur mesure")}</h2>
-        <p>{t("Choisissez l’une des six pages d’accueil en 3D, puis faites-en la vôtre.")}</p>
+        <p>{t("Choisissez une scène 3D, une photo prête à l’emploi ou votre propre photo. Vous pouvez en changer à tout moment dans l’application.")}</p>
+      </div>
+
+      <div className={styles.kinds} role="group" aria-label={t("Type de page d’accueil")}>
+        {KINDS.map(({ name, start }) => {
+          const chosen = (carousel.current >= FIRST_PHOTO) === (start === FIRST_PHOTO);
+          return <button key={name} type="button" aria-pressed={chosen} onClick={() => { if (!chosen) goToPage(start); }}>{t(name)}</button>;
+        })}
       </div>
 
       <div
@@ -57,8 +78,7 @@ export default function Websites() {
         {...carousel.dragArea}
       >
         {DESIGNS.map(({ id, name }, i) => {
-          // The shortest way round, so that the first page follows the last one.
-          const away = ((((i - carousel.position) % count) + count * 1.5) % count) - count / 2;
+          const away = awayFrom(i, carousel.position);
           const distance = Math.abs(away);
           const picture = `/sites/${language}/${id}`;
           return (
@@ -66,7 +86,7 @@ export default function Websites() {
               key={id}
               className={styles.slide}
               aria-hidden={i !== carousel.current}
-              onClick={() => { if (!carousel.dragging && i !== carousel.current) carousel.goTo(carousel.index + Math.round(away)); }}
+              onClick={() => { if (!carousel.dragging && i !== carousel.current) goToPage(i); }}
               style={{
                 transform: `translateX(-50%) translateX(${away * 104 * (mirrored ? -1 : 1)}%) scale(${1 - Math.min(distance, 1) * 0.1})`,
                 opacity: distance > 2 ? 0 : 1 - Math.min(distance, 1) * 0.55,
