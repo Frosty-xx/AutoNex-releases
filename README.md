@@ -6,7 +6,7 @@ Autevo gives a vehicle showroom one place to run the daily work: stock, sales,
 rentals, invoices and customers. It works offline, in French, English and Arabic.
 
 This repository holds the installers and the updates. See Autevo in pictures on
-**[autevo-ten.vercel.app](https://autevo-ten.vercel.app)**.
+**[autevo-re.vercel.app](https://autevo-re.vercel.app)**.
 
 ## Features
 
