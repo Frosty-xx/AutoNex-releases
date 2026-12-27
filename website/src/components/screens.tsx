@@ -9,6 +9,7 @@ import styles from "./screens.module.css";
 const SCREENS = [
   { file: "dashboard", name: "Tableau de bord", text: "Ce qui est en retard, ce qui arrive cette semaine, et où se trouve chaque véhicule du parc." },
   { file: "stock", name: "Stock", text: "Cherchez, triez et filtrez vos véhicules, à vendre comme à louer." },
+  { file: "orders", name: "Commandes", text: "Les demandes d’achat et de location envoyées depuis votre site, à accepter ou à refuser." },
   { file: "sell", name: "Vendre / louer", text: "Le véhicule, le client, le paiement : une vente ou une location s’enregistre sur une seule page." },
   { file: "rentals", name: "Locations", text: "Remettez un véhicule ou marquez son retour en un clic." },
   { file: "loans", name: "Prêts et échéances", text: "Ce qui reste à encaisser, client par client." },

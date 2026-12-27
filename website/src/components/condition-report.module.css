@@ -1,0 +1,55 @@
+.section { background: var(--chalk); }
+
+/* --reveal goes from 0 (the problem) to 1 (the solution) while the stage stays on screen. */
+.story { --reveal: 0; position: relative; height: 280svh; background: var(--black); }
+.stage { position: sticky; top: 0; display: grid; grid-template-rows: auto auto; align-content: center; gap: clamp(24px, 4svh, 48px); height: 100svh; padding: 88px var(--gutter) 28px; overflow: hidden; }
+.daylight { position: absolute; inset: 0; background: var(--chalk); opacity: var(--reveal); }
+
+.words { position: relative; display: grid; }
+.words > div { grid-area: 1 / 1; display: grid; align-content: end; gap: 16px; }
+.words h2, .words h3 { max-width: 16em; font-size: var(--h2); font-weight: 700; line-height: 1.08; }
+.words p { max-width: 38rem; font-size: 1.125rem; line-height: 1.6; }
+.problem { color: var(--white); opacity: calc(1 - var(--reveal) * 2.4); }
+.problem p { color: var(--silver); }
+.solution { color: var(--carbon); opacity: calc(var(--reveal) * 2.4 - 1.4); }
+.solution p { color: var(--graphite); }
+
+/* The photo of the return starts alone and large, then makes room for the one of the departure. */
+.photos { --gap: 20px; --half: calc((100% - var(--gap)) / 2); --tall: min(52svh, 100svh - 380px); --alone: min(100%, var(--tall) * 1.6); position: relative; width: min(100%, var(--tall) * 3.2); height: var(--tall); margin-inline: auto; }
+.photos figure { position: absolute; bottom: 0; margin: 0; }
+.photos img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.before { inset-inline-start: 0; width: var(--half); opacity: calc(var(--reveal) * 1.6 - 0.6); transform: translateX(calc((1 - var(--reveal)) * -40%)); }
+[dir="rtl"] .before { transform: translateX(calc((1 - var(--reveal)) * 40%)); }
+.after { inset-inline-end: calc((1 - var(--reveal)) * (100% - var(--alone)) / 2); width: calc(var(--alone) + (var(--half) - var(--alone)) * var(--reveal)); }
+.photos figcaption { position: absolute; bottom: 14px; inset-inline-start: 14px; padding: 7px 14px; border-radius: 8px; background: var(--carbon); color: var(--white); font-weight: 600; }
+
+.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: center; gap: clamp(32px, 5vw, 80px); padding: clamp(56px, 7vw, 104px) var(--gutter) clamp(80px, 10vw, 144px); }
+.copy h3 { font-size: clamp(1.625rem, 2.4vw, 2.25rem); line-height: 1.15; }
+.copy ol { display: grid; gap: 24px; margin-top: 32px; padding: 0; list-style: none; }
+.copy h4 { margin: 0; font: 600 1.125rem/1.35 var(--font-display); }
+.copy li p { margin-top: 6px; color: var(--graphite); line-height: 1.6; }
+.note { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--silver); color: var(--steel); line-height: 1.6; }
+.screen { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 40px 80px -32px rgb(0 0 0 / 45%); }
+
+@media (max-width: 960px) { .how { grid-template-columns: 1fr; } }
+/* Not enough width for two photos side by side: the departure stands above the return. */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .words p { font-size: 1rem; }
+  .stage { gap: 20px; padding-top: 80px; }
+  .photos { --gap: 10px; width: min(100%, (100svh - 350px) / 2 * 1.6); height: auto; aspect-ratio: 0.785; }
+  .before { width: 100%; bottom: auto !important; top: 0; transform: translateY(calc((1 - var(--reveal)) * -24%)) !important; }
+  .after { inset-inline-end: 0; width: 100%; bottom: calc((1 - var(--reveal)) * 26%) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story { height: auto; }
+  .stage { position: relative; height: auto; padding-block: clamp(80px, 9vw, 136px); }
+  .daylight { display: none; }
+  .words { gap: 40px; }
+  .words > div { grid-area: auto; opacity: 1; color: var(--white); }
+  .words > div p { color: var(--silver); }
+  .photos { height: auto; aspect-ratio: 3.2; }
+  .photos .before, .photos .after { opacity: 1; transform: none !important; }
+  .photos .after { inset-inline-end: 0; bottom: 0 !important; width: var(--half); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px), (prefers-reduced-motion: reduce) and (max-width: 1100px) and (orientation: portrait) { .photos { width: 100%; aspect-ratio: 0.785; } .photos .after { width: 100%; } }

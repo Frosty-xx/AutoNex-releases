@@ -1,4 +1,5 @@
 import ComingSoon from "@/components/coming-soon";
+import ConditionReport from "@/components/condition-report";
 import Download from "@/components/download";
 import Facts from "@/components/facts";
 import Hero from "@/components/hero";
@@ -22,6 +23,7 @@ export default async function Home() {
         <Hero release={release} />
         <Showroom />
         <Screens />
+        <ConditionReport />
         <Websites />
         <Vehicles />
         <Facts />

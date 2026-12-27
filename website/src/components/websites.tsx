@@ -23,6 +23,9 @@ const PAGES = [
   { id: "louer", title: "La page Louer", text: "Le tarif par jour de chaque véhicule. Ceux qui sont déjà loués ou réservés le disent, avec les dates." },
 ];
 
+/** An order, on both sides: the customer's phone and the owner's computer. */
+const ORDERS = { title: "Les commandes arrivent dans l’application", text: "Sur votre site, un client commande une voiture ou réserve ses dates, sans paiement en ligne. Autevo vous prévient sur votre PC. Acceptez la demande : la vente ou la location s’ouvre déjà remplie." };
+
 const POINTS = [
   { icon: PaintBrush, title: "À la couleur du showroom", text: "La scène 3D, les boutons et les titres prennent votre couleur." },
   { icon: PencilSimple, title: "Vos textes et vos photos", text: "Écrivez vos phrases, ajoutez jusqu’à 4 photos, et voyez le résultat en direct dans l’application." },
@@ -101,6 +104,17 @@ export default function Websites() {
             </div>
           </article>
         ))}
+        <article className={styles.page}>
+          <div className={styles.words}>
+            <h3>{t(ORDERS.title)}</h3>
+            <p>{t(ORDERS.text)}</p>
+          </div>
+          <div className={styles.shot}>
+            <Image src={`/screens/${language}/orders.webp`} alt="" width={1800} height={1125} sizes="320px" className={styles.glow} />
+            <Image src={`/screens/${language}/orders.webp`} alt={t("Écran « {name} », avec des données d’exemple", { name: t("Commandes") })} width={1800} height={1125} sizes="(max-width: 900px) 92vw, 860px" className={styles.screen} />
+            <Image src={`/sites/${language}/order-phone.webp`} alt={t("Un client choisit ses dates de location sur le site")} width={585} height={1266} sizes="200px" className={styles.phone} />
+          </div>
+        </article>
       </div>
 
       <ul className={styles.points}>
